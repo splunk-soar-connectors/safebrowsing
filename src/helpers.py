@@ -17,8 +17,10 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from soar_sdk.action_results import ActionResult
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
+from soar_sdk.params import Params
 
 from .asset import Asset
 from .safebrowsing_consts import (
@@ -113,6 +115,14 @@ def require_value(value: str, name: str) -> str:
     if not value:
         raise ActionFailure(SAFEBROWSING_EMPTY_PARAM.format(name=name))
     return value
+
+
+def failed_result(
+    error: ActionFailure, action_name: str, params: Params
+) -> ActionResult:
+    """Build a failed result with the submitted value in param."""
+    error.set_action_name(action_name)
+    return ActionResult(False, str(error), param=params.model_dump())
 
 
 def lookup_threat_matches(asset: Asset, value: str) -> dict:

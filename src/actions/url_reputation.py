@@ -13,11 +13,12 @@
 
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, OutputField, PermissiveActionOutput
+from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
-from ..helpers import lookup_threat_matches, require_value
+from ..helpers import failed_result, lookup_threat_matches, require_value
 from ..safebrowsing_consts import (
     SAFEBROWSING_NO_THREAT_INFO,
     SAFEBROWSING_THREAT_INFO_RETRIEVED,
@@ -63,8 +64,12 @@ def url_reputation(
     params: UrlReputationParams, soar: SOARClient[UrlReputationSummary], asset: Asset
 ) -> UrlReputationOutput:
     logger.progress("Querying for url reputation")
-    url = require_value(params.url, "url")
-    resp_json = lookup_threat_matches(asset, url)
+    try:
+        url = require_value(params.url, "url")
+        resp_json = lookup_threat_matches(asset, url)
+    except ActionFailure as error:
+        # The failed result keeps the URL in param; the SDK needs an ActionOutput.
+        return failed_result(error, "url reputation", params)  # type: ignore[return-value]
 
     output = UrlReputationOutput(**resp_json)
     num_matches = len(output.matches or [])

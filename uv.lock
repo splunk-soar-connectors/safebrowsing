@@ -1094,7 +1094,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
-    { name = "splunk-soar-sdk", specifier = ">=7.1.2" },
+    { name = "splunk-soar-sdk", specifier = ">=7.3.0,<7.4" },
 ]
 
 [package.metadata.requires-dev]
@@ -1137,7 +1137,7 @@ wheels = [
 
 [[package]]
 name = "splunk-soar-sdk"
-version = "7.2.2"
+version = "7.3.1"
 source = { registry = "https://pypi.python.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1145,6 +1145,7 @@ dependencies = [
     { name = "beautifulsoup4" },
     { name = "bleach" },
     { name = "build" },
+    { name = "certifi" },
     { name = "click" },
     { name = "cryptography" },
     { name = "distro" },
@@ -1153,6 +1154,7 @@ dependencies = [
     { name = "httpx" },
     { name = "httpx-retries" },
     { name = "humanize" },
+    { name = "idna" },
     { name = "jinja2" },
     { name = "joserfc" },
     { name = "packaging" },
@@ -1166,10 +1168,11 @@ dependencies = [
     { name = "toml" },
     { name = "tqdm" },
     { name = "typer" },
+    { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/87/b9/1701fc9969c01dd4df2001e8ebf3f45434ac7718f8ac7d965e10b61aff75/splunk_soar_sdk-7.2.2.tar.gz", hash = "sha256:8cafeecdd4d2288628fdc99fd8a7b1a5aeb88bc4f74537100e557c8110260d23", size = 1112969, upload-time = "2026-11-18T18:01:29.897Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/64/aff6b00b5620abd311f06e0939dcf24e5521401caf867ecdaeafe0d0c52e/splunk_soar_sdk-7.3.1.tar.gz", hash = "sha256:52e6b91dc986c8428657302e729417d67eb337548bb2b711e684208607f81e38", size = 1118351, upload-time = "2026-11-24T15:36:04.025Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/d3/da612bc9fb4c4876be6e490209dcc065d7a37eb3534272266682da34420f/splunk_soar_sdk-7.2.2-py3-none-any.whl", hash = "sha256:2f1a43853ec689ab6751e4ea2ff6f828cf776896b13bc163a7776d1c4535ea40", size = 256391, upload-time = "2026-11-18T18:01:28Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/3a/6ea581e1783f4eab1079b1e9c63cf316ae3204533eb801d48a5ae8a8899e/splunk_soar_sdk-7.3.1-py3-none-any.whl", hash = "sha256:94a0bd71edd60ecff19f853c7eb256dec8d65c51ec900a076daeacaffba90fe8", size = 258743, upload-time = "2026-11-24T15:36:02.659Z" },
 ]
 
 [[package]]

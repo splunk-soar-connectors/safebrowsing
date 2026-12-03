@@ -13,11 +13,12 @@
 
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, OutputField, PermissiveActionOutput
+from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import getLogger
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
-from ..helpers import lookup_threat_matches, require_value
+from ..helpers import failed_result, lookup_threat_matches, require_value
 from ..safebrowsing_consts import (
     SAFEBROWSING_NO_THREAT_INFO,
     SAFEBROWSING_THREAT_INFO_RETRIEVED,
@@ -65,8 +66,12 @@ def domain_reputation(
     asset: Asset,
 ) -> DomainReputationOutput:
     logger.progress("Querying for domain reputation")
-    domain = require_value(params.domain, "domain")
-    resp_json = lookup_threat_matches(asset, domain)
+    try:
+        domain = require_value(params.domain, "domain")
+        resp_json = lookup_threat_matches(asset, domain)
+    except ActionFailure as error:
+        # The failed result keeps the domain in param; the SDK needs an ActionOutput.
+        return failed_result(error, "domain reputation", params)  # type: ignore[return-value]
 
     output = DomainReputationOutput(**resp_json)
     num_matches = len(output.matches or [])
