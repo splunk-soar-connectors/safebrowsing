@@ -12,6 +12,7 @@
 # and limitations under the License.
 
 import os
+import re
 import ssl
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,9 @@ from .safebrowsing_consts import (
 )
 
 logger = getLogger()
+
+DEFANGED_SCHEME = re.compile(r"^(hxxps?|https?)(?::|\[:\])//", re.IGNORECASE)
+DEFANGED_DOT = re.compile(r"\[(?:\.|dot)\]|\((?:\.|dot)\)|\{\.\}", re.IGNORECASE)
 
 
 def build_url(endpoint: str) -> str:
@@ -125,8 +129,19 @@ def failed_result(
     return ActionResult(False, str(error), param=params.model_dump())
 
 
+def normalize_indicator(value: str) -> str:
+    """Turn a defanged URL or domain (hxxp://example[.]com) back to its normal form."""
+    value = DEFANGED_SCHEME.sub(
+        lambda match: match.group(1).lower().replace("xx", "tt") + "://", value
+    )
+    return DEFANGED_DOT.sub(".", value)
+
+
 def lookup_threat_matches(asset: Asset, value: str) -> dict:
     """Ask Google Safe Browsing for threat matches on a URL or domain."""
+    normalized = normalize_indicator(value)
+    if normalized != value:
+        logger.progress("Input was normalized before the lookup")
     body = {
         "client": {
             "clientId": SAFEBROWSING_CLIENT_ID,
@@ -136,7 +151,7 @@ def lookup_threat_matches(asset: Asset, value: str) -> dict:
             "threatTypes": SAFEBROWSING_THREAT_TYPES,
             "platformTypes": SAFEBROWSING_PLATFORM_TYPES,
             "threatEntryTypes": SAFEBROWSING_THREAT_ENTRY_TYPES,
-            "threatEntries": [{"url": value}],
+            "threatEntries": [{"url": normalized}],
         },
     }
     return make_rest_call(
