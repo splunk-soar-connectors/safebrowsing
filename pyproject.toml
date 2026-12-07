@@ -1,6 +1,6 @@
 [project]
 name = "safebrowsing"
-version = "2.0.10"
+version = "3.0.0"
 description = "This app Integrate with Google Safe Browsing to execute reputation-based actions"
 license = "Copyright (c) 2016-2026 Splunk Inc."
 requires-python = ">=3.13, <3.16, !=3.14.*"
