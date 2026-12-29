@@ -37,9 +37,7 @@ class DomainReputationParams(Params):
 
 
 class DomainThreatOutput(PermissiveActionOutput):
-    url: str | None = OutputField(
-        cef_types=["domain", "url"], example_values=["www.test.com"]
-    )
+    url: str | None = OutputField(cef_types=["domain", "url"], example_values=["www.test.com"])
 
 
 class DomainThreatMatchOutput(PermissiveActionOutput):

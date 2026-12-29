@@ -91,9 +91,7 @@ def test_server_error_includes_http_status_and_google_message(monkeypatch, asset
         httpx.Response(504, json={"error": "oops"}),
     ],
 )
-def test_server_error_without_usable_message_reports_status_only(
-    monkeypatch, asset, response
-):
+def test_server_error_without_usable_message_reports_status_only(monkeypatch, asset, response):
     _install_transport(monkeypatch, lambda request: response)
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "threatLists")
@@ -107,9 +105,7 @@ def test_timeout_is_reported_in_plain_language(monkeypatch, asset):
     _install_transport(monkeypatch, handler)
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "threatLists")
-    assert exc.value.message == (
-        "The Google Safe Browsing request timed out after 30 seconds."
-    )
+    assert exc.value.message == ("The Google Safe Browsing request timed out after 30 seconds.")
 
 
 def test_transport_error_does_not_leak_api_key(monkeypatch, asset):
@@ -119,9 +115,7 @@ def test_transport_error_does_not_leak_api_key(monkeypatch, asset):
     _install_transport(monkeypatch, handler)
     with pytest.raises(ActionFailure) as exc:
         helpers.make_rest_call(asset, "threatLists")
-    assert exc.value.message == (
-        "Could not connect to Google Safe Browsing server: ConnectError"
-    )
+    assert exc.value.message == ("Could not connect to Google Safe Browsing server: ConnectError")
     assert API_KEY not in exc.value.message
 
 
@@ -145,13 +139,9 @@ def test_reputation_with_matches(monkeypatch, asset):
         "threat": {"url": "http://malware.testing.google.test/testing/malware/"},
         "cacheDuration": "300s",
     }
-    _install_transport(
-        monkeypatch, lambda request: httpx.Response(200, json={"matches": [match]})
-    )
+    _install_transport(monkeypatch, lambda request: httpx.Response(200, json={"matches": [match]}))
     soar = MagicMock()
-    output = url_reputation(
-        UrlReputationParams(url=match["threat"]["url"]), soar, asset
-    )
+    output = url_reputation(UrlReputationParams(url=match["threat"]["url"]), soar, asset)
 
     assert output.matches[0].threatType == "MALWARE"
     assert soar.set_summary.call_args.args[0].num_threat_matches == 1

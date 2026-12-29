@@ -113,9 +113,7 @@ def make_rest_call(
                 method, build_url(endpoint), headers=auth_headers(asset), json=body
             )
     except httpx.TimeoutException:
-        raise ActionFailure(
-            timeout_error_message(SAFEBROWSING_DEFAULT_TIMEOUT)
-        ) from None
+        raise ActionFailure(timeout_error_message(SAFEBROWSING_DEFAULT_TIMEOUT)) from None
     except httpx.HTTPError as error:
         logger.debug(f"Safe Browsing request failed: {type(error).__name__}")
         raise ActionFailure(connection_error_message(error)) from None
@@ -140,9 +138,7 @@ def require_value(value: str, name: str) -> str:
     return value
 
 
-def failed_result(
-    error: ActionFailure, action_name: str, params: Params
-) -> ActionResult:
+def failed_result(error: ActionFailure, action_name: str, params: Params) -> ActionResult:
     """Build a failed result with the submitted value in param."""
     error.set_action_name(action_name)
     return ActionResult(False, str(error), param=params.model_dump())
@@ -173,6 +169,4 @@ def lookup_threat_matches(asset: Asset, value: str) -> dict:
             "threatEntries": [{"url": normalized}],
         },
     }
-    return make_rest_call(
-        asset, SAFEBROWSING_THREAT_MATCHES_ENDPOINT, method="POST", body=body
-    )
+    return make_rest_call(asset, SAFEBROWSING_THREAT_MATCHES_ENDPOINT, method="POST", body=body)

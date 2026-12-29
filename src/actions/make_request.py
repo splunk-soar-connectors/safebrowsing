@@ -76,15 +76,11 @@ def _get_timeout(timeout: int | None) -> int:
     return timeout
 
 
-def http_action(
-    params: SafeBrowsingMakeRequestParams, asset: Asset
-) -> MakeRequestOutput:
+def http_action(params: SafeBrowsingMakeRequestParams, asset: Asset) -> MakeRequestOutput:
     """Make an authenticated request to the Google Safe Browsing API."""
     endpoint = require_value(params.endpoint, "endpoint")
     if endpoint.startswith(("http://", "https://")):
-        raise ActionFailure(
-            f"Invalid endpoint: {endpoint}. Do not include the base URL."
-        )
+        raise ActionFailure(f"Invalid endpoint: {endpoint}. Do not include the base URL.")
     url = build_url(endpoint)
 
     headers: dict[str, str] = {}
@@ -108,8 +104,7 @@ def http_action(
         else:
             if not isinstance(parsed, dict):
                 raise ActionFailure(
-                    "The 'query_parameters' parameter must be a JSON object "
-                    "or a raw query string"
+                    "The 'query_parameters' parameter must be a JSON object or a raw query string"
                 )
             query_params = parsed
 
@@ -133,6 +128,4 @@ def http_action(
     except (httpx.HTTPError, httpx.InvalidURL, ValueError) as error:
         raise ActionFailure(connection_error_message(error)) from None
 
-    return MakeRequestOutput(
-        status_code=response.status_code, response_body=response.text
-    )
+    return MakeRequestOutput(status_code=response.status_code, response_body=response.text)

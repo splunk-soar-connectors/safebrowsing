@@ -33,16 +33,10 @@ SAFEBROWSING_THREAT_ENTRY_TYPES = ["URL"]
 SAFEBROWSING_TEST_CONNECTIVITY_PROGRESS = "Checking API Key with Google Safe Browsing"
 SAFEBROWSING_TEST_CONNECTIVITY_PASSED = "Test Connectivity Passed"
 SAFEBROWSING_THREAT_INFO_RETRIEVED = "Threat info retrieved successfully"
-SAFEBROWSING_NO_THREAT_INFO = (
-    "Google Safe Browsing has no threat information about this {entity}"
-)
+SAFEBROWSING_NO_THREAT_INFO = "Google Safe Browsing has no threat information about this {entity}"
 
-SAFEBROWSING_ERROR_FROM_SERVER = (
-    "Got an unknown error from the Google Safe Browsing server"
-)
-SAFEBROWSING_ERROR_SERVER_CONNECTION = (
-    "Could not connect to Google Safe Browsing server"
-)
+SAFEBROWSING_ERROR_FROM_SERVER = "Got an unknown error from the Google Safe Browsing server"
+SAFEBROWSING_ERROR_SERVER_CONNECTION = "Could not connect to Google Safe Browsing server"
 SAFEBROWSING_ERROR_REQUEST_TIMEOUT = (
     "The Google Safe Browsing request timed out after {seconds} seconds."
 )
